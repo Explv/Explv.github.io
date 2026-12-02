@@ -27,7 +27,7 @@ export class RuneLiteConverter {
             drawable.removeAll();
             const pattern = /newWorldArea\((-?\d+),(-?\d+),(-?\d+),(-?\d+),(-?\d+)\)/g;
             for (const match of compact.matchAll(pattern)) {
-                const [x, y, plane, width, height] = match.slice(1).map(Number);
+                const [x, y, width, height, plane] = match.slice(1).map(Number);
                 drawable.add(new Area(new Position(x, y + height - 1, plane), new Position(x + width - 1, y, plane)));
             }
             return;
@@ -94,6 +94,6 @@ export class RuneLiteConverter {
         const y = Math.min(area.startPosition.y, area.endPosition.y);
         const width = Math.abs(area.startPosition.x - area.endPosition.x) + 1;
         const height = Math.abs(area.startPosition.y - area.endPosition.y) + 1;
-        return `new ${WORLD_AREA}(${x}, ${y}, ${area.startPosition.z}, ${width}, ${height})`;
+        return `new ${WORLD_AREA}(${x}, ${y}, ${width}, ${height}, ${area.startPosition.z})`;
     }
 }
